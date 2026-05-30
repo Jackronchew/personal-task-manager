@@ -1,0 +1,17 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+    <h2>My Tasks</h2>
+    {% if tasks %}
+        {% for task in tasks %}
+            <div class="task-card">
+                <h3 class="{% if task.completed %}completed{% endif %}">
+                    <a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a>
+                </h3>
+                <p>Status: {% if task.completed %}Done{% else %}Pending{% endif %}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No tasks available. Create one!</p>
+    {% endif %}
+{% endblock content %}
